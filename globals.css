@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syne', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --green: #00A651;
+  --dark: #0A0F0D;
+  --darker: #050805;
+  --card: #0F1F15;
+  --card-border: #1A3322;
+  --gold: #FFD700;
+  --accent: #00FF88;
+  --text: #E8F5EE;
+  --muted: #6B8F7A;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--darker);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0,166,81,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,166,81,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effects */
+.glow-green {
+  box-shadow: 0 0 20px rgba(0,166,81,0.3), 0 0 60px rgba(0,166,81,0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(0,255,136,0.5);
+}
+
+/* Card styles */
+.glass-card {
+  background: rgba(15, 31, 21, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,166,81,0.2);
+  border-radius: 16px;
+}
+
+.glass-card:hover {
+  border-color: rgba(0,166,81,0.5);
+  box-shadow: 0 8px 32px rgba(0,166,81,0.15);
+  transition: all 0.3s ease;
+}
+
+/* Chat bubble animations */
+@keyframes messageSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-slide {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+/* Typing indicator */
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+.typing-dot:nth-child(1) { animation: typingDot 1.4s infinite 0s; }
+.typing-dot:nth-child(2) { animation: typingDot 1.4s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typingDot 1.4s infinite 0.4s; }
+
+/* Pulse ring */
+@keyframes pulseRing {
+  0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0,166,81,0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0,166,81,0); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0,166,81,0); }
+}
+
+.pulse-ring {
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* Category card hover */
+.category-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Map container */
+.map-container {
+  height: 350px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0,166,81,0.3);
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #0A1A10 !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0F1F15 !important;
+  border: 1px solid rgba(0,166,81,0.4) !important;
+  border-radius: 12px !important;
+  color: #E8F5EE !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: #0F1F15 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #00A651 !important;
+}
+
+/* Status badge */
+.status-open {
+  background: rgba(0,166,81,0.2);
+  color: #00FF88;
+  border: 1px solid rgba(0,255,136,0.3);
+}
+
+.status-closed {
+  background: rgba(255,80,80,0.15);
+  color: #FF6B6B;
+  border: 1px solid rgba(255,80,80,0.3);
+}
+
+/* Input focus */
+.chat-input:focus {
+  outline: none;
+  border-color: rgba(0,166,81,0.6);
+  box-shadow: 0 0 0 3px rgba(0,166,81,0.1);
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,166,81,0.25) 0%, transparent 70%);
+}
+
+/* Floating particles */
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0,166,81,0.6);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+
+/* Tab active */
+.tab-active {
+  background: rgba(0,166,81,0.2);
+  color: #00FF88;
+  border-color: rgba(0,166,81,0.5);
+}
+
+/* Scan line effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Price tag */
+.price-badge {
+  background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.1));
+  border: 1px solid rgba(255,215,0,0.3);
+  color: var(--gold);
+}
+
+/* Sidebar transition */
+.sidebar-transition {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Chat messages container */
+.messages-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--green) transparent;
+}
+
+/* Markdown in chat */
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3 {
+  color: #00FF88;
+  font-family: var(--font-display);
+  margin: 8px 0 4px;
+}
+
+.chat-markdown ul, .chat-markdown ol {
+  margin-left: 16px;
+  margin-top: 4px;
+}
+
+.chat-markdown li {
+  margin: 2px 0;
+}
+
+.chat-markdown strong {
+  color: #FFD700;
+}
+
+.chat-markdown a {
+  color: #00FF88;
+  text-decoration: underline;
+}
+
+.chat-markdown code {
+  background: rgba(0,166,81,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.chat-markdown p {
+  margin: 4px 0;
+  line-height: 1.6;
+}
+
+/* Quick chip buttons */
+.quick-chip {
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.quick-chip:hover {
+  background: rgba(0,166,81,0.3);
+  border-color: rgba(0,166,81,0.6);
+  transform: scale(1.03);
+}
+
+/* Feature grid shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-border {
+  background: linear-gradient(90deg, var(--card-border), rgba(0,166,81,0.5), var(--card-border));
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
